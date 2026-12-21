@@ -1,0 +1,738 @@
+{
+  "generatedAt": "2026-12-20T17:30:35.331Z",
+  "corpusDocs": 40,
+  "questions": 36,
+  "bm25": {
+    "recallAt1": 0.9722,
+    "recallAt3": 1,
+    "mrr": 0.9861,
+    "latencyMs": {
+      "mean": 0.05,
+      "p95": 0.072
+    }
+  },
+  "substringBaseline": {
+    "recallAt1": 0.9722,
+    "recallAt3": 1,
+    "mrr": 0.9861,
+    "latencyMs": {
+      "mean": 0.102,
+      "p95": 0.096
+    }
+  },
+  "perQuestion": {
+    "bm25": [
+      {
+        "question": "How do refunds work and how long do they take?",
+        "gold": "billing-refund",
+        "rank": 1,
+        "top3": [
+          "billing-refund"
+        ]
+      },
+      {
+        "question": "Where can I download my invoices as PDF?",
+        "gold": "billing-invoice",
+        "rank": 1,
+        "top3": [
+          "billing-invoice",
+          "data-export",
+          "mobile-app"
+        ]
+      },
+      {
+        "question": "What does the Pro plan include compared to Free?",
+        "gold": "billing-plans",
+        "rank": 1,
+        "top3": [
+          "billing-plans",
+          "support-contact",
+          "files-upload"
+        ]
+      },
+      {
+        "question": "How are new seats charged when I add members?",
+        "gold": "billing-seats",
+        "rank": 1,
+        "top3": [
+          "billing-seats",
+          "billing-invoice",
+          "projects-create"
+        ]
+      },
+      {
+        "question": "What happens to my data after I cancel my subscription?",
+        "gold": "billing-cancel",
+        "rank": 1,
+        "top3": [
+          "billing-cancel",
+          "data-backup",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "I forgot my password, how do I reset it?",
+        "gold": "account-password",
+        "rank": 1,
+        "top3": [
+          "account-password",
+          "account-sso"
+        ]
+      },
+      {
+        "question": "How do I enable two-factor authentication with an authenticator app?",
+        "gold": "account-2fa",
+        "rank": 1,
+        "top3": [
+          "account-2fa",
+          "mobile-app",
+          "api-errors"
+        ]
+      },
+      {
+        "question": "How can I change my account email address?",
+        "gold": "account-email",
+        "rank": 1,
+        "top3": [
+          "account-email",
+          "account-password",
+          "account-delete"
+        ]
+      },
+      {
+        "question": "How do I delete my account permanently?",
+        "gold": "account-delete",
+        "rank": 1,
+        "top3": [
+          "account-delete",
+          "files-versioning",
+          "files-storage"
+        ]
+      },
+      {
+        "question": "Is SAML single sign-on available and on which plan?",
+        "gold": "account-sso",
+        "rank": 1,
+        "top3": [
+          "account-sso",
+          "billing-invoice",
+          "security-audit-log"
+        ]
+      },
+      {
+        "question": "Where do I create API keys and limit their access?",
+        "gold": "api-keys",
+        "rank": 1,
+        "top3": [
+          "api-keys",
+          "api-rate-limits",
+          "api-pagination"
+        ]
+      },
+      {
+        "question": "What is the API rate limit and what happens when I exceed it?",
+        "gold": "api-rate-limits",
+        "rank": 1,
+        "top3": [
+          "api-rate-limits",
+          "api-pagination",
+          "api-keys"
+        ]
+      },
+      {
+        "question": "What do HTTP 401 and 403 mean in the API?",
+        "gold": "api-errors",
+        "rank": 1,
+        "top3": [
+          "api-errors",
+          "api-rate-limits",
+          "api-keys"
+        ]
+      },
+      {
+        "question": "How do webhooks work and are payloads signed?",
+        "gold": "api-webhooks",
+        "rank": 1,
+        "top3": [
+          "api-webhooks"
+        ]
+      },
+      {
+        "question": "How does cursor pagination work on list endpoints?",
+        "gold": "api-pagination",
+        "rank": 1,
+        "top3": [
+          "api-pagination",
+          "troubleshoot-slow"
+        ]
+      },
+      {
+        "question": "What is the maximum file upload size?",
+        "gold": "files-upload",
+        "rank": 2,
+        "top3": [
+          "api-webhooks",
+          "files-upload",
+          "files-search"
+        ]
+      },
+      {
+        "question": "How do I share a file with view-only access and revoke the link?",
+        "gold": "files-sharing",
+        "rank": 1,
+        "top3": [
+          "files-sharing",
+          "files-search",
+          "api-keys"
+        ]
+      },
+      {
+        "question": "How long are previous file versions kept?",
+        "gold": "files-versioning",
+        "rank": 1,
+        "top3": [
+          "files-versioning",
+          "files-storage",
+          "files-search"
+        ]
+      },
+      {
+        "question": "What counts toward storage usage and when does deleted data free space?",
+        "gold": "files-storage",
+        "rank": 1,
+        "top3": [
+          "files-storage",
+          "billing-plans",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "Can search look inside documents and PDFs?",
+        "gold": "files-search",
+        "rank": 1,
+        "top3": [
+          "files-search"
+        ]
+      },
+      {
+        "question": "What are the project roles Viewer Editor Admin allowed to do?",
+        "gold": "projects-permissions",
+        "rank": 1,
+        "top3": [
+          "projects-permissions",
+          "billing-plans",
+          "projects-create"
+        ]
+      },
+      {
+        "question": "How do mentions and comments notify teammates?",
+        "gold": "projects-comments",
+        "rank": 1,
+        "top3": [
+          "projects-comments",
+          "notifications",
+          "data-export"
+        ]
+      },
+      {
+        "question": "How do I connect Slack notifications to a channel?",
+        "gold": "integrations-slack",
+        "rank": 1,
+        "top3": [
+          "integrations-slack",
+          "notifications",
+          "integrations-github"
+        ]
+      },
+      {
+        "question": "How do I export my whole workspace as a ZIP archive?",
+        "gold": "data-export",
+        "rank": 1,
+        "top3": [
+          "data-export",
+          "account-delete",
+          "billing-seats"
+        ]
+      },
+      {
+        "question": "How often is data backed up and how long are backups retained?",
+        "gold": "data-backup",
+        "rank": 1,
+        "top3": [
+          "data-backup",
+          "troubleshoot-slow",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "Is data encrypted at rest with AES-256?",
+        "gold": "security-encryption",
+        "rank": 1,
+        "top3": [
+          "security-encryption",
+          "data-backup",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "What do audit logs record and can I export them as CSV?",
+        "gold": "security-audit-log",
+        "rank": 1,
+        "top3": [
+          "security-audit-log",
+          "data-export",
+          "billing-plans"
+        ]
+      },
+      {
+        "question": "How do I contact support and what is the response target?",
+        "gold": "support-contact",
+        "rank": 1,
+        "top3": [
+          "support-contact",
+          "data-backup",
+          "api-pagination"
+        ]
+      },
+      {
+        "question": "Files stopped syncing, how do I fix sync conflicts?",
+        "gold": "troubleshoot-sync",
+        "rank": 1,
+        "top3": [
+          "troubleshoot-sync",
+          "desktop-app",
+          "mobile-app"
+        ]
+      },
+      {
+        "question": "Is my content used to train models?",
+        "gold": "privacy-data",
+        "rank": 1,
+        "top3": [
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "How do I choose which project events post notifications to a Slack channel?",
+        "gold": "integrations-slack",
+        "rank": 1,
+        "top3": [
+          "integrations-slack",
+          "api-webhooks",
+          "notifications"
+        ]
+      },
+      {
+        "question": "Can workspace admins see every project even when they are not members?",
+        "gold": "projects-permissions",
+        "rank": 1,
+        "top3": [
+          "projects-permissions",
+          "billing-seats",
+          "account-sso"
+        ]
+      },
+      {
+        "question": "Where do deadlines sync to Google Calendar and Outlook?",
+        "gold": "integrations-calendar",
+        "rank": 1,
+        "top3": [
+          "integrations-calendar",
+          "troubleshoot-sync",
+          "mobile-app"
+        ]
+      },
+      {
+        "question": "How do I work offline on my phone with recently opened files?",
+        "gold": "mobile-app",
+        "rank": 1,
+        "top3": [
+          "mobile-app",
+          "projects-comments",
+          "files-storage"
+        ]
+      },
+      {
+        "question": "What should I include when I email support about a problem?",
+        "gold": "support-contact",
+        "rank": 1,
+        "top3": [
+          "support-contact",
+          "troubleshoot-login",
+          "integrations-calendar"
+        ]
+      },
+      {
+        "question": "How do I pause syncing on a metered connection from the tray?",
+        "gold": "desktop-app",
+        "rank": 1,
+        "top3": [
+          "desktop-app",
+          "troubleshoot-sync",
+          "files-storage"
+        ]
+      }
+    ],
+    "substringBaseline": [
+      {
+        "question": "How do refunds work and how long do they take?",
+        "gold": "billing-refund",
+        "rank": 1,
+        "top3": [
+          "billing-refund",
+          "billing-seats",
+          "billing-plans"
+        ]
+      },
+      {
+        "question": "Where can I download my invoices as PDF?",
+        "gold": "billing-invoice",
+        "rank": 1,
+        "top3": [
+          "billing-invoice",
+          "account-password",
+          "api-pagination"
+        ]
+      },
+      {
+        "question": "What does the Pro plan include compared to Free?",
+        "gold": "billing-plans",
+        "rank": 1,
+        "top3": [
+          "billing-plans",
+          "projects-create",
+          "support-contact"
+        ]
+      },
+      {
+        "question": "How are new seats charged when I add members?",
+        "gold": "billing-seats",
+        "rank": 1,
+        "top3": [
+          "billing-seats",
+          "account-email",
+          "billing-invoice"
+        ]
+      },
+      {
+        "question": "What happens to my data after I cancel my subscription?",
+        "gold": "billing-cancel",
+        "rank": 1,
+        "top3": [
+          "billing-cancel",
+          "data-backup",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "I forgot my password, how do I reset it?",
+        "gold": "account-password",
+        "rank": 1,
+        "top3": [
+          "account-password",
+          "account-sso",
+          "api-keys"
+        ]
+      },
+      {
+        "question": "How do I enable two-factor authentication with an authenticator app?",
+        "gold": "account-2fa",
+        "rank": 1,
+        "top3": [
+          "account-2fa",
+          "mobile-app",
+          "integrations-calendar"
+        ]
+      },
+      {
+        "question": "How can I change my account email address?",
+        "gold": "account-email",
+        "rank": 1,
+        "top3": [
+          "account-email",
+          "account-password",
+          "account-delete"
+        ]
+      },
+      {
+        "question": "How do I delete my account permanently?",
+        "gold": "account-delete",
+        "rank": 1,
+        "top3": [
+          "account-delete",
+          "files-storage",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "Is SAML single sign-on available and on which plan?",
+        "gold": "account-sso",
+        "rank": 1,
+        "top3": [
+          "account-sso",
+          "billing-plans",
+          "troubleshoot-login"
+        ]
+      },
+      {
+        "question": "Where do I create API keys and limit their access?",
+        "gold": "api-keys",
+        "rank": 1,
+        "top3": [
+          "api-keys",
+          "api-rate-limits",
+          "api-pagination"
+        ]
+      },
+      {
+        "question": "What is the API rate limit and what happens when I exceed it?",
+        "gold": "api-rate-limits",
+        "rank": 1,
+        "top3": [
+          "api-rate-limits",
+          "api-keys",
+          "api-pagination"
+        ]
+      },
+      {
+        "question": "What do HTTP 401 and 403 mean in the API?",
+        "gold": "api-errors",
+        "rank": 1,
+        "top3": [
+          "api-errors",
+          "api-rate-limits",
+          "api-keys"
+        ]
+      },
+      {
+        "question": "How do webhooks work and are payloads signed?",
+        "gold": "api-webhooks",
+        "rank": 1,
+        "top3": [
+          "api-webhooks",
+          "billing-plans",
+          "billing-seats"
+        ]
+      },
+      {
+        "question": "How does cursor pagination work on list endpoints?",
+        "gold": "api-pagination",
+        "rank": 1,
+        "top3": [
+          "api-pagination",
+          "billing-plans",
+          "billing-seats"
+        ]
+      },
+      {
+        "question": "What is the maximum file upload size?",
+        "gold": "files-upload",
+        "rank": 1,
+        "top3": [
+          "files-upload",
+          "files-storage",
+          "files-search"
+        ]
+      },
+      {
+        "question": "How do I share a file with view-only access and revoke the link?",
+        "gold": "files-sharing",
+        "rank": 1,
+        "top3": [
+          "files-sharing",
+          "files-search",
+          "files-upload"
+        ]
+      },
+      {
+        "question": "How long are previous file versions kept?",
+        "gold": "files-versioning",
+        "rank": 1,
+        "top3": [
+          "files-versioning",
+          "files-storage",
+          "files-search"
+        ]
+      },
+      {
+        "question": "What counts toward storage usage and when does deleted data free space?",
+        "gold": "files-storage",
+        "rank": 1,
+        "top3": [
+          "files-storage",
+          "billing-plans",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "Can search look inside documents and PDFs?",
+        "gold": "files-search",
+        "rank": 1,
+        "top3": [
+          "files-search",
+          "projects-create",
+          "integrations-calendar"
+        ]
+      },
+      {
+        "question": "What are the project roles Viewer Editor Admin allowed to do?",
+        "gold": "projects-permissions",
+        "rank": 1,
+        "top3": [
+          "projects-permissions",
+          "projects-create",
+          "billing-plans"
+        ]
+      },
+      {
+        "question": "How do mentions and comments notify teammates?",
+        "gold": "projects-comments",
+        "rank": 1,
+        "top3": [
+          "projects-comments",
+          "notifications",
+          "projects-activity"
+        ]
+      },
+      {
+        "question": "How do I connect Slack notifications to a channel?",
+        "gold": "integrations-slack",
+        "rank": 1,
+        "top3": [
+          "integrations-slack",
+          "notifications",
+          "files-upload"
+        ]
+      },
+      {
+        "question": "How do I export my whole workspace as a ZIP archive?",
+        "gold": "data-export",
+        "rank": 1,
+        "top3": [
+          "data-export",
+          "projects-create",
+          "security-audit-log"
+        ]
+      },
+      {
+        "question": "How often is data backed up and how long are backups retained?",
+        "gold": "data-backup",
+        "rank": 1,
+        "top3": [
+          "data-backup",
+          "files-upload",
+          "support-contact"
+        ]
+      },
+      {
+        "question": "Is data encrypted at rest with AES-256?",
+        "gold": "security-encryption",
+        "rank": 2,
+        "top3": [
+          "data-backup",
+          "security-encryption",
+          "privacy-data"
+        ]
+      },
+      {
+        "question": "What do audit logs record and can I export them as CSV?",
+        "gold": "security-audit-log",
+        "rank": 1,
+        "top3": [
+          "security-audit-log",
+          "data-export",
+          "billing-plans"
+        ]
+      },
+      {
+        "question": "How do I contact support and what is the response target?",
+        "gold": "support-contact",
+        "rank": 1,
+        "top3": [
+          "support-contact",
+          "data-backup",
+          "billing-plans"
+        ]
+      },
+      {
+        "question": "Files stopped syncing, how do I fix sync conflicts?",
+        "gold": "troubleshoot-sync",
+        "rank": 1,
+        "top3": [
+          "troubleshoot-sync",
+          "desktop-app",
+          "files-storage"
+        ]
+      },
+      {
+        "question": "Is my content used to train models?",
+        "gold": "privacy-data",
+        "rank": 1,
+        "top3": [
+          "privacy-data",
+          "troubleshoot-slow"
+        ]
+      },
+      {
+        "question": "How do I choose which project events post notifications to a Slack channel?",
+        "gold": "integrations-slack",
+        "rank": 1,
+        "top3": [
+          "integrations-slack",
+          "projects-create",
+          "projects-permissions"
+        ]
+      },
+      {
+        "question": "Can workspace admins see every project even when they are not members?",
+        "gold": "projects-permissions",
+        "rank": 1,
+        "top3": [
+          "projects-permissions",
+          "projects-create",
+          "notifications"
+        ]
+      },
+      {
+        "question": "Where do deadlines sync to Google Calendar and Outlook?",
+        "gold": "integrations-calendar",
+        "rank": 1,
+        "top3": [
+          "integrations-calendar",
+          "desktop-app",
+          "troubleshoot-sync"
+        ]
+      },
+      {
+        "question": "How do I work offline on my phone with recently opened files?",
+        "gold": "mobile-app",
+        "rank": 1,
+        "top3": [
+          "mobile-app",
+          "files-storage",
+          "files-upload"
+        ]
+      },
+      {
+        "question": "What should I include when I email support about a problem?",
+        "gold": "support-contact",
+        "rank": 1,
+        "top3": [
+          "support-contact",
+          "billing-plans",
+          "account-password"
+        ]
+      },
+      {
+        "question": "How do I pause syncing on a metered connection from the tray?",
+        "gold": "desktop-app",
+        "rank": 1,
+        "top3": [
+          "desktop-app",
+          "troubleshoot-sync",
+          "billing-seats"
+        ]
+      }
+    ]
+  }
+}
