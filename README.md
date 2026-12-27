@@ -77,3 +77,21 @@ tests/retrieval.test.js  13 tests: ranking, citations, edge cases
 ## License
 
 MIT — see `LICENSE`.
+
+## TypeScript tool-call gate (`lib/toolgate.ts`)
+
+Validate agent tool calls before they run. Interface shape follows the
+Vercel AI SDK tool pattern (`tool({ description, inputSchema, execute })`);
+schemas are plain TypeScript objects checked at runtime, because model
+output is untrusted even when types look right. Invented tools, missing
+args, wrong types, bad patterns, and over-limit quantities are blocked
+with a plain reason. Risky tools (checkout) pass but are flagged
+`needsApproval` — money moves only after a human yes.
+
+Proof: 8 tests (`tests/toolgate.test.ts`). Shopper example
+(`lib/shopper-tools.ts`, hand-written calls, not production traces):
+3 of 6 calls pass, 1 needs approval, 3 blocked.
+
+```bash
+npm run example:toolgate
+```
