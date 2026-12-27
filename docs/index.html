@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chatnext — TypeScript tool-call gate demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; line-height: 1.5; }
+  h1 { font-size: 1.4rem; }
+  code, pre { background: #f4f4f4; border-radius: 4px; }
+  code { padding: 0.1em 0.3em; }
+  pre { padding: 1rem; overflow-x: auto; }
+  .pass { color: #137333; } .block { color: #b3261e; } .approval { color: #b06000; }
+  li { margin: 0.4rem 0; }
+  button { padding: 0.5rem 1rem; font-size: 1rem; cursor: pointer; }
+</style>
+</head>
+<body>
+<h1>chatnext — TypeScript tool-call gate</h1>
+<p>Models invent tools, pass wrong types, and ask for quantity 50.
+This gate validates every agent tool call before it runs.
+Interface follows the Vercel AI SDK tool pattern
+(<code>tool({ description, inputSchema, execute })</code>).
+Checkout passes but needs human approval. Money moves only after a yes.</p>
+
+<p>Below: the 6 hand-written shopper calls from
+<code>lib/shopper-tools.ts</code>, checked in your browser with the
+same rules as <code>lib/toolgate.ts</code>. Example calls, not
+production traces.</p>
+
+<button id="run">Run the 6 calls</button>
+<ul id="out"></ul>
+<pre id="summary"></pre>
+
+<p>Run it for real:</p>
+<pre>npm install
+npm test                  # 21 tests
+npm run example:toolgate  # 3/6 pass, 1 approval, 3 blocked</pre>
+
+<p><a href="https://github.com/usmanali-hub/chatnext">github.com/usmanali-hub/chatnext</a></p>
+
+<script>
+const tools = {
+  search_products: { inputSchema: { query: {type:"string",required:true}, maxPrice:{type:"number",min:0} } },
+  add_to_cart: { inputSchema: { productId:{type:"string",required:true,pattern:/^prod_[a-z0-9]+$/}, quantity:{type:"number",required:true,min:1,max:10} } },
+  checkout: { requiresApproval:true, inputSchema: { cartId:{type:"string",required:true}, currency:{type:"string",required:true,enum:["USD","EUR","GBP"]} } },
+};
+const calls = [
+  { toolName:"search_products", args:{query:"running shoes", maxPrice:120} },
+  { toolName:"add_to_cart", args:{productId:"prod_a1", quantity:1} },
+  { toolName:"add_to_cart", args:{productId:"shoes", quantity:1} },
+  { toolName:"add_to_cart", args:{productId:"prod_a1", quantity:50} },
+  { toolName:"checkout", args:{cartId:"cart_9", currency:"USD"} },
+  { toolName:"refund_everything", args:{} },
+];
+function validate(call) {
+  const tool = tools[call.toolName];
+  if (!tool) return { ok:false, reason:`unknown tool: ${call.toolName}` };
+  for (const key of Object.keys(call.args))
+    if (!(key in tool.inputSchema)) return { ok:false, reason:`${call.toolName}: unexpected arg "${key}"` };
+  for (const [key, field] of Object.entries(tool.inputSchema)) {
+    const v = call.args[key];
+    if (v === undefined) { if (field.required) return { ok:false, reason:`${call.toolName}: missing required arg "${key}"` }; continue; }
+    if (typeof v !== field.type) return { ok:false, reason:`${call.toolName}: arg "${key}" must be ${field.type}` };
+    if (field.enum && !field.enum.includes(v)) return { ok:false, reason:`${call.toolName}: arg "${key}" must be one of ${field.enum.join(", ")}` };
+    if (field.pattern && !field.pattern.test(v)) return { ok:false, reason:`${call.toolName}: arg "${key}" fails pattern ${field.pattern}` };
+    if (field.min !== undefined && v < field.min) return { ok:false, reason:`${call.toolName}: arg "${key}" below min ${field.min}` };
+    if (field.max !== undefined && v > field.max) return { ok:false, reason:`${call.toolName}: arg "${key}" above max ${field.max}` };
+  }
+  return { ok:true, needsApproval: tool.requiresApproval === true };
+}
+document.getElementById("run").addEventListener("click", () => {
+  const out = document.getElementById("out"); out.innerHTML = "";
+  let passed = 0, approval = 0;
+  for (const call of calls) {
+    const v = validate(call);
+    const li = document.createElement("li");
+    if (v.ok) { passed++; if (v.needsApproval) approval++; }
+    li.className = v.ok ? (v.needsApproval ? "approval" : "pass") : "block";
+    li.textContent = `${call.toolName} ${JSON.stringify(call.args)} -> ` +
+      (v.ok ? (v.needsApproval ? "PASS, needs approval" : "PASS") : `BLOCKED: ${v.reason}`);
+    out.appendChild(li);
+  }
+  document.getElementById("summary").textContent =
+    `${passed}/${calls.length} calls pass the gate, ${approval} need approval`;
+});
+</script>
+</body>
+</html>
